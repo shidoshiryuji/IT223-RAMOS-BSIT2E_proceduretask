@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Creating Stored Procedure</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .code {
+            background-color: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .screenshot {
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .screenshot img {
+            max-width: 100%;
+            height: auto;
+        }
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Employee Salary Comparison Stored Procedure</h1>
+        
+        <h2>1. SQL Code for Creating the Stored Procedure</h2>
+        <div class="code">
+
+DELIMITER //
+CREATE PROCEDURE CompareEmployeeSalaries(IN emp_id1 INT, IN emp_id2 INT)
+    BEGIN
+        DECLARE emp1_salary DOUBLE;
+        DECLARE emp2_salary DOUBLE;
+        DECLARE emp1_name VARCHAR(46);
+        DECLARE emp2_name VARCHAR(46);
+        DECLARE result_message VARCHAR(200);
+    
+        SELECT salary, CONCAT(first_name, ' ', last_name) 
+        INTO emp1_salary, emp1_name
+        FROM employees 
+        WHERE employee_id = emp_id1;
+    
+        SELECT salary, CONCAT(first_name, ' ', last_name) 
+        INTO emp2_salary, emp2_name
+        FROM employees 
+        WHERE employee_id = emp_id2;
+    
+        IF emp1_salary > emp2_salary THEN
+            SET result_message = CONCAT('Employee ', emp_id1, ' (', emp1_name, ') has a higher salary than Employee ', emp_id2, ' (', emp2_name, ')');
+        ELSEIF emp2_salary > emp1_salary THEN
+            SET result_message = CONCAT('Employee ', emp_id2, ' (', emp2_name, ') has a higher salary than Employee ', emp_id1, ' (', emp1_name, ')');
+        ELSE
+            SET result_message = 'Both employees have equal salaries';
+        END IF;
+    
+        SELECT result_message AS 'Salary Comparison Result';
+    END //
+DELIMITER ;
+
+        </div>
+
+        <h2>2. SQL Code to Execute the Procedure</h2>
+        <div class="code">
+        CALL CompareEmployeeSalaries(100, 101);
+        </div>
+
+        <h2>3. Screenshot of Execution Result</h2>
+        <div class="screenshot">
+           
+            <img src="Screenshot 2026-03-10 105950.png" alt="Salary Comparison Result">
+            <p><em>Figure 1: Result of comparing Employee 100 (Steven King) and Employee 101 (Neena Kochhar)</em></p>
+        </div>
+
+        <div class="note">
+            <strong>Note:</strong> The screenshot above shows that Employee 100 (Steven King) has a higher salary than Employee 101 (Neena Kochhar).
+        </div>
+    </div>
+</body>
+</html>
